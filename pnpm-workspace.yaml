@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# A version must be a week old before pnpm resolves it (Mark's 7-day rule).
+# Install scripts: only onnxruntime-node (pnpm.onlyBuiltDependencies in package.json).
+minimumReleaseAge: 10080

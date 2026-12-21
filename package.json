@@ -1,0 +1,30 @@
+{
+  "name": "acp",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent Call Protocol: core protocol SDK, optional voice runtime, and a reference test phone.",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.16.0"
+  },
+  "packageManager": "pnpm@10.34.9",
+  "pnpm": {
+    "overrides": {
+      "jose@^6.0.0": "6.2.15",
+      "strip-json-comments@^5.0.0": "5.0.3"
+    },
+    "onlyBuiltDependencies": [
+      "onnxruntime-node"
+    ]
+  }
+}
