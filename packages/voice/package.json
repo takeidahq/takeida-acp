@@ -1,7 +1,9 @@
 {
   "name": "@acp/voice",
   "version": "0.3.2",
-  "description": "Optional ACP voice runtime: VAD, turn detection, pluggable STT/TTS, barge-in, for text-based agent harnesses.",
+  "description": "Takeida ACP voice runtime (optional): VAD, turn detection, pluggable STT/TTS and barge-in, for text-based agent harnesses.",
+  "homepage": "https://takeida.com",
+  "keywords": ["takeida", "acp", "voice-agents", "ai-agents", "speech-to-text", "text-to-speech"],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -1,6 +1,6 @@
-# ACP — Agent Call Protocol
+# Takeida ACP — Agent Call Protocol
 
-ACP lets a person **call an AI agent and talk to it in real time**, and lets the agent call the person back. The call isn't a separate voice bot. It joins the conversation the agent already has with that person: the same chat, the same memory, the same work in progress. You can text an agent about a task, call it to talk the task through, hang up, and keep texting. The agent never loses its place.
+ACP, from Takeida, lets a person **call an AI agent and talk to it in real time**, and lets the agent call the person back. The call isn't a separate voice bot. It joins the conversation the agent already has with that person: the same chat, the same memory, the same work in progress. You can text an agent about a task, call it to talk the task through, hang up, and keep texting. The agent never loses its place.
 
 ACP is three things:
 
@@ -313,3 +313,7 @@ docs/specs/             design documents
   - the `ws-pcm` media transport (audio over the ACP WebSocket), which is reserved for later.
 - **Agents that answer through tool calls:** speech starts when the agent calls `speak`, then one sentence at a time. There is no token streaming. Interrupting stops the audio and informs the agent, but doesn't stop the model mid-response.
 - **Packages:** `@acp/core` and `@acp/voice` are not published to npm yet; the `@acp` scope name is provisional.
+
+Calls with agents in Takeida run on ACP; talk to one with your own workspace at [takeida.com](https://takeida.com).
+
+Built by the Takeida team.
