@@ -2,6 +2,7 @@
   "name": "@takeida/acp-voice",
   "version": "0.3.2",
   "description": "Takeida ACP voice runtime (optional): VAD, turn detection, pluggable STT/TTS and barge-in, for text-based agent harnesses.",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/takeidahq/takeida-acp.git",
@@ -21,7 +22,8 @@
   "files": [
     "dist",
     "models",
-    "prompts"
+    "prompts",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

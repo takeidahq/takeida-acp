@@ -317,3 +317,7 @@ docs/specs/             design documents
 Calls with agents in Takeida run on ACP; talk to one with your own workspace at [takeida.com](https://takeida.com).
 
 Built by the Takeida team.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). The Silero VAD model bundled in `@takeida/acp-voice` (`packages/voice/models/silero_vad.onnx`) keeps its own MIT licence, in `packages/voice/models/LICENSE.silero-vad`.
