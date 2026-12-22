@@ -2,6 +2,7 @@
   "name": "@takeida/acp-core",
   "version": "0.2.0",
   "description": "Takeida ACP core (Agent Call Protocol): wire schemas, call state machine, agent client and platform server.",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/takeidahq/takeida-acp.git",
@@ -13,7 +14,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
