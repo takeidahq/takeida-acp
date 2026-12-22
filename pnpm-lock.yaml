@@ -24,7 +24,7 @@ importers:
 
   apps/test-phone:
     dependencies:
-      '@acp/core':
+      '@takeida/acp-core':
         specifier: workspace:*
         version: link:../../packages/core
       '@livekit/rtc-node':

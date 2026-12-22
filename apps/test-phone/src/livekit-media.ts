@@ -1,5 +1,5 @@
 import { AccessToken, TrackSource, WebhookReceiver, type WebhookEvent } from 'livekit-server-sdk';
-import type { CallSnapshot, MediaJoin, MediaProvider, Party } from '@acp/core';
+import type { CallSnapshot, MediaJoin, MediaProvider, Party } from '@takeida/acp-core';
 import type { PhoneConfig } from './config.js';
 
 /** How long a minted token may be used to join (spec §5.4). */

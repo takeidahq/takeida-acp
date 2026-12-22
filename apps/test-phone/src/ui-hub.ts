@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
-import { AcpError, type AcpLogger, type CallUpdate, type ChatEvent, type Party, type PlatformServer } from '@acp/core';
+import { AcpError, type AcpLogger, type CallUpdate, type ChatEvent, type Party, type PlatformServer } from '@takeida/acp-core';
 import { matchesHash, type Directory, type PhoneUser } from './config.js';
 
 const COMMANDS = ['call.accept', 'call.reject', 'call.cancel', 'call.hangup', 'call.hold', 'call.resume'] as const;

@@ -1,5 +1,5 @@
 {
-  "name": "@acp/test-phone",
+  "name": "@takeida/acp-test-phone",
   "version": "0.1.0",
   "private": true,
   "description": "Reference ACP platform: call and chat with ACP agents from a browser.",
@@ -13,7 +13,7 @@
     "demo-agent": "node dist/demo-agent.js"
   },
   "dependencies": {
-    "@acp/core": "workspace:*",
+    "@takeida/acp-core": "workspace:*",
     "@livekit/rtc-node": "1.1.0",
     "livekit-client": "2.22.4",
     "livekit-server-sdk": "2.19.1",

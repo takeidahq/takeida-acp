@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createCall } from '@acp/core';
+import { createCall } from '@takeida/acp-core';
 import { matchesHash, sha256, type PhoneConfig } from '../src/config.js';
 import { livekitMedia } from '../src/livekit-media.js';
 

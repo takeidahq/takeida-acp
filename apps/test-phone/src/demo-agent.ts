@@ -11,7 +11,7 @@ import {
   TrackSource,
   type RemoteTrack,
 } from '@livekit/rtc-node';
-import { AgentClient, type AgentCallEvent, type CallSnapshot } from '@acp/core';
+import { AgentClient, type AgentCallEvent, type CallSnapshot } from '@takeida/acp-core';
 
 /**
  * A stand-in ACP agent for testing the phone without AgentHub. It accepts every
