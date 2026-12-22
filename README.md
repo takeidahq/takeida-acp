@@ -6,8 +6,8 @@ ACP is three things:
 
 1. **A protocol.** A small JSON-over-WebSocket protocol for placing, answering, holding and ending calls between an agent and a *platform* (the app a person calls from).
 2. **Two TypeScript packages that implement it.**
-   - `@acp/core` handles signaling: wire schemas, the call state machine, the agent client and a platform server.
-   - `@acp/voice` is an optional voice runtime that lets an agent that only understands text hold a spoken conversation: speech detection, turn-taking, speech-to-text, text-to-speech and barge-in.
+   - `@takeida/acp-core` handles signaling: wire schemas, the call state machine, the agent client and a platform server.
+   - `@takeida/acp-voice` is an optional voice runtime that lets an agent that only understands text hold a spoken conversation: speech detection, turn-taking, speech-to-text, text-to-speech and barge-in.
 3. **A reference platform.** The ACP Test Phone is a small server and browser page you can call agents from.
 
 The full design is in [`docs/specs/2026-11-04-acp-v0.1-design.md`](docs/specs/2026-11-04-acp-v0.1-design.md). This README explains the ideas and how to use the pieces.
@@ -21,7 +21,7 @@ Most "voice agents" are built voice-first: a speech model wired to a few tools, 
 - **A call belongs to a chat.** Every call carries the chat it belongs to, and the agent joins it to that chat's existing session. What you say on the call and what you type in the chat reach the same session, in order.
 - **Ending a call ends only the call.** The audio connection and voice pipeline are released, but the agent's session and any task it started keep running. It can report back by text, or call you again.
 - **The agent needs no public address.** The agent opens one outbound WebSocket to the platform, so it can run behind NAT or in a home lab.
-- **Text agents can talk.** `@acp/voice` turns the caller's speech into finished text turns and turns the agent's text back into speech, so a harness that only exchanges text (and answers through tool calls rather than a token stream) can still hold a natural conversation, including being interrupted.
+- **Text agents can talk.** `@takeida/acp-voice` turns the caller's speech into finished text turns and turns the agent's text back into speech, so a harness that only exchanges text (and answers through tool calls rather than a token stream) can still hold a natural conversation, including being interrupted.
 
 ---
 
@@ -33,10 +33,10 @@ ACP separates **signaling** (who calls whom, and what state the call is in) from
    Person (browser / app)                     Platform                          Agent
  ┌────────────────────────┐        ┌─────────────────────────┐        ┌──────────────────────────┐
  │ Call / Accept / Hang up│◀──────▶│ ACP platform server      │◀──────▶│ ACP agent client         │
- │ chat box               │  its   │ (call state = authority) │  ACP   │ (@acp/core)              │
+ │ chat box               │  its   │ (call state = authority) │  ACP   │ (@takeida/acp-core)              │
  │                        │  own   │ mints media tokens       │  over  │                          │
  │                        │  API   │                          │  wss   │ voice runtime            │
- │                        │        │                          │ /acp   │ (@acp/voice)             │
+ │                        │        │                          │ /acp   │ (@takeida/acp-voice)             │
  └───────────┬────────────┘        └─────────────────────────┘        └────────────┬─────────────┘
              │                                                                      │
              │                     audio (WebRTC)                                   │
@@ -59,7 +59,7 @@ An agent can also **place** a call (`AgentClient.call(person, chatId)`). The flo
 
 ### Call states
 
-The platform is the authority on call state; agents check incoming events against the same rules (`checkCommand` / `applyEvent` in `@acp/core`) and reject impossible ones.
+The platform is the authority on call state; agents check incoming events against the same rules (`checkCommand` / `applyEvent` in `@takeida/acp-core`) and reject impossible ones.
 
 ```
 idle ──invite──▶ ringing ──accept──▶ connecting ──media up──▶ connected ⇄ held
@@ -108,7 +108,7 @@ Error codes: `unauthorized`, `forbidden`, `version_unsupported`, `unsupported_ty
 
 ## The packages
 
-### `@acp/core` — signaling
+### `@takeida/acp-core` — signaling
 
 No AI and no audio, just the protocol.
 
@@ -122,7 +122,7 @@ No AI and no audio, just the protocol.
 A minimal agent:
 
 ```ts
-import { AgentClient } from '@acp/core';
+import { AgentClient } from '@takeida/acp-core';
 
 const client = new AgentClient({ url: 'wss://phone.example/acp', agentId: 'levi', agentKey: process.env.ACP_AGENT_KEY! });
 
@@ -136,9 +136,9 @@ client.on('chat', (m) => void client.sendChat(m.chat_id, `You said: ${m.text}`, 
 await client.connect();
 ```
 
-### `@acp/voice` — the voice runtime (optional)
+### `@takeida/acp-voice` — the voice runtime (optional)
 
-`@acp/voice` sits between the call's audio and a text agent. Audio inside it is 16-bit mono PCM at 16 kHz; whoever owns the media connection resamples to and from it (LiveKit runs at 48 kHz).
+`@takeida/acp-voice` sits between the call's audio and a text agent. Audio inside it is 16-bit mono PCM at 16 kHz; whoever owns the media connection resamples to and from it (LiveKit runs at 48 kHz).
 
 ```
 caller audio ─▶ speech detection ─▶ turn detection ─▶ speech-to-text ─▶ controller ─▶ your agent (a finished turn of text)
@@ -279,7 +279,7 @@ This logs in, calls the agent, sends a tone through LiveKit, measures the agent'
 - **An ACP channel.** It is just another chat channel next to Telegram, WhatsApp and Discord, and it owns the `AgentClient`. Typed ACP messages flow like any channel's.
 - **A call bridge.**
   - On `call.connecting`, it joins the LiveKit room from the server with `@livekit/rtc-node`.
-  - It feeds caller audio to `@acp/voice`, and plays the agent's speech back with a silence pump, so the caller never hears packet-loss noise between sentences.
+  - It feeds caller audio to `@takeida/acp-voice`, and plays the agent's speech back with a silence pump, so the caller never hears packet-loss noise between sentences.
 - **The call joins the chat's session** (`acp:dm:<chat_id>`).
   - Spoken turns arrive in the live session as events with `modality="voice"` (and `interrupted` / `heard` when the caller cut in); typed messages arrive with `modality="text"`.
   - The agent answers voice with a `speak` tool and text with `reply`.
@@ -298,8 +298,8 @@ AgentHub currently uses the packages as vendored tarballs (`vendor/acp/*.tgz`) u
 ## Repository layout
 
 ```
-packages/core/          @acp/core: protocol schemas, envelopes, call state machine, AgentClient, PlatformServer
-packages/voice/         @acp/voice: VAD (energy, Silero), turn detection, segmenter, speaker, controller, providers
+packages/core/          @takeida/acp-core: protocol schemas, envelopes, call state machine, AgentClient, PlatformServer
+packages/voice/         @takeida/acp-voice: VAD (energy, Silero), turn detection, segmenter, speaker, controller, providers
 apps/test-phone/        reference platform: server, browser page (public/), admin CLI, demo agent, e2e script
 docs/specs/             design documents
 ```
@@ -312,7 +312,7 @@ docs/specs/             design documents
   - SIP and phone-network bridges, and third-party platforms;
   - the `ws-pcm` media transport (audio over the ACP WebSocket), which is reserved for later.
 - **Agents that answer through tool calls:** speech starts when the agent calls `speak`, then one sentence at a time. There is no token streaming. Interrupting stops the audio and informs the agent, but doesn't stop the model mid-response.
-- **Packages:** `@acp/core` and `@acp/voice` are not published to npm yet; the `@acp` scope name is provisional.
+- **Packages:** `@takeida/acp-core` and `@takeida/acp-voice` on npm; the first release is pending.
 
 Calls with agents in Takeida run on ACP; talk to one with your own workspace at [takeida.com](https://takeida.com).
 

@@ -1,4 +1,4 @@
-/** Mono 16-bit PCM with its sample rate. Every audio buffer in @acp/voice uses this shape. */
+/** Mono 16-bit PCM with its sample rate. Every audio buffer in @takeida/acp-voice uses this shape. */
 export interface PcmFrame {
   readonly samples: Int16Array;
   readonly sampleRate: number;

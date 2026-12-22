@@ -1,7 +1,12 @@
 {
-  "name": "@acp/core",
+  "name": "@takeida/acp-core",
   "version": "0.2.0",
   "description": "Takeida ACP core (Agent Call Protocol): wire schemas, call state machine, agent client and platform server.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/takeidahq/takeida-acp.git",
+    "directory": "packages/core"
+  },
   "homepage": "https://takeida.com",
   "keywords": ["takeida", "acp", "agent-call-protocol", "ai-agents", "voice-agents", "websocket"],
   "type": "module",

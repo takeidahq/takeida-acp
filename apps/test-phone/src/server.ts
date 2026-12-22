@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PlatformServer, type AcpLogger, type Party } from '@acp/core';
+import { PlatformServer, type AcpLogger, type Party } from '@takeida/acp-core';
 import { loadConfig, loadDirectory, matchesHash, type Directory } from './config.js';
 import { livekitMedia, livekitWebhooks } from './livekit-media.js';
 import { UiHub } from './ui-hub.js';
